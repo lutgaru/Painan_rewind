@@ -6,6 +6,8 @@ import type { ImageMetadata } from "astro";
 import Kiosk, { type KioskSlide } from "../components/kiosk/Kiosk";
 import { getGalleryMeta } from "../data/gallery";
 import mission from "../data/mission.json";
+import interFont from "../assets/fonts/inter-latin-var.woff2?url";
+import monoFont from "../assets/fonts/geist-mono-latin-var.woff2?url";
 
 const base = import.meta.env.BASE_URL;
 
@@ -44,6 +46,8 @@ const slides: KioskSlide[] = await Promise.all(
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/png" href={`${base}painani1.png`} />
     <link rel="apple-touch-icon" href={`${base}painani1.png`} />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="robots" content="noindex" />
     <meta name="generator" content={Astro.generator} />
     <meta

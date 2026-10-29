@@ -1,6 +1,39 @@
 @import "tailwindcss";
 
 /* ============================================================
+   Bundled typefaces
+   The HIG layout is tuned to SF Pro metrics. Relying on the
+   visitor's OS font produced different widths/vertical metrics on
+   Windows, Linux and Android (overflowing the compact kiosk/timeline
+   layouts), so both UI and mono faces are self-hosted. This also keeps
+   the kiosk fully offline and independent of Google Fonts.
+   Inter + Geist Mono are SIL OFL 1.1 — see LICENSE-*.txt next to the
+   font files.
+   ============================================================ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono-latin-var.woff2") format("woff2");
+}
+
+/* Tailwind v4 font tokens — used by utilities and by the base styles below */
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    Consolas, monospace;
+}
+
+/* ============================================================
    PAINANI-1 · Apple HIG Design System
    Stack: Astro + React + Tailwind CSS v4
    Philosophy: clean, direct, physical, alive.
@@ -146,8 +179,8 @@ html {
 body {
   background: var(--grouped-background);
   color: var(--label);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
   font-size: 17px;
   line-height: 1.47059;
   letter-spacing: -0.022em;
@@ -195,7 +228,7 @@ body {
 }
 
 .sf-mono {
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 

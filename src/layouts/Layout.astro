@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import TabBar from "../components/landing/TabBar.astro";
+import interFont from "../assets/fonts/inter-latin-var.woff2?url";
 interface Props {
   title?: string;
   description?: string;
@@ -17,6 +18,7 @@ const base = import.meta.env.BASE_URL;
     <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" href={`${base}painani1.png`} />
     <link rel="apple-touch-icon" href={`${base}painani1.png`} />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>

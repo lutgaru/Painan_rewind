@@ -5,7 +5,7 @@ import { getdatagraphsShort } from '../scripts/downloaders.ts'
 import { useStore } from '@nanostores/react';
 import { timeRangeStore } from '../scripts/timeData.ts';
 
-const tick = { fill: 'var(--tertiary-label)', fontSize: 11, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' };
+const tick = { fill: 'var(--tertiary-label)', fontSize: 11, fontFamily: '"Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' };
 const tooltipStyle = {
   backgroundColor: 'var(--grouped-card)',
   border: '0.5px solid var(--separator)',
