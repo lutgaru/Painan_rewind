@@ -74,7 +74,9 @@ export default function Gallery({ slides }: Props) {
             >
               <img
                 src={slide.thumb}
-                alt={slide.title}
+                alt={slide.description || slide.title}
+                width={slide.width}
+                height={slide.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full object-cover"
@@ -112,7 +114,7 @@ export default function Gallery({ slides }: Props) {
           width: slide.width,
           height: slide.height,
           description: slide.description,
-          alt: slide.title,
+          alt: slide.title || slide.description,
         }))}
         plugins={[Zoom, Captions, Thumbnails, Counter]}
         toolbar={{ buttons: ["close"] }}

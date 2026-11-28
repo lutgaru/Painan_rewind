@@ -1,10 +1,10 @@
 {
-  "14CC33.png": { "title": "", "description": "Vista satelital de Baja California Sur tomada por PAINANI-1" },
-  "15CC33.png": { "title": "", "description": "Fotografía del océano Pacífico cerca de Baja California" },
-  "19CCCC.png": { "title": "", "description": "Fotografía de la isla de San Nicolás tomada por PAINANI-1" },
-  "29AAAA.png": { "title": "", "description": "Atardecer entre las estrellas por PAINANI-1" },
-  "30CC33.png": { "title": "", "description": "Fotografía del océano Pacífico cerca de Baja California" },
-  "30CCCC.png": { "title": "", "description": "Vórtices de von Kármán sobre la isla de Guadalupe, México" },
-  "32CC33.png": { "title": "", "description": "Atardecer sobre el océano Pacífico desde PAINANI-1" },
-  "67CCCC.png": { "title": "", "description": "Pintura abstracta hecha por las nubes desde PAINANI-1" }
+  "14CC33.png": { "title": "Baja California Sur desde la órbita", "description": "Vista satelital de Baja California Sur tomada por PAINANI-1" },
+  "15CC33.png": { "title": "Océano Pacífico frente a Baja California", "description": "Fotografía del océano Pacífico cerca de Baja California" },
+  "19CCCC.png": { "title": "Isla de San Nicolás, Baja California", "description": "Fotografía de la isla de San Nicolás tomada por PAINANI-1" },
+  "29AAAA.png": { "title": "Atardecer entre las estrellas", "description": "Atardecer entre las estrellas por PAINANI-1" },
+  "30CC33.png": { "title": "Océano Pacífico desde PAINANI-1", "description": "Fotografía del océano Pacífico cerca de Baja California" },
+  "30CCCC.png": { "title": "Vórtices de von Kármán en la isla de Guadalupe", "description": "Vórtices de von Kármán sobre la isla de Guadalupe, México" },
+  "32CC33.png": { "title": "Atardecer sobre el océano Pacífico", "description": "Atardecer sobre el océano Pacífico desde PAINANI-1" },
+  "67CCCC.png": { "title": "Nubes sobre México desde la órbita", "description": "Pintura abstracta hecha por las nubes desde PAINANI-1" }
 }
