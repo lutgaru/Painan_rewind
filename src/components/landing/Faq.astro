@@ -1,0 +1,46 @@
+---
+import { faqs } from "../../data/faq";
+---
+<section id="faq" class="apple-gutter" style="padding-top: 32px; padding-bottom: 32px; scroll-margin-top: 72px">
+  <div class="reveal" style="margin-bottom: 16px">
+    <p class="type-eyebrow" style="color: var(--system-blue)">Preguntas frecuentes</p>
+    <h2 class="type-title1" style="margin-top: 4px">PAINANI-1, en claro.</h2>
+    <p class="type-callout" style="color: var(--secondary-label); margin-top: 8px; max-width: 680px">
+      Respuestas rápidas sobre el primer nanosatélite mexicano, su lanzamiento y el archivo de su misión.
+    </p>
+  </div>
+
+  <div class="faq-grid">
+    {faqs.map((faq) => (
+      <article class="apple-card reveal" style="padding: 20px 22px">
+        <h3 class="type-headline">{faq.question}</h3>
+        <p class="type-callout" style="color: var(--secondary-label); margin-top: 8px">{faq.answer}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="type-footnote reveal faq-more">
+    ¿Buscas los datos completos? Explora <a href="#viaje">la órbita y la telemetría</a> o consulta
+    <a href="#hitos">los hitos de la misión</a>.
+  </p>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .faq-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .faq-more {
+    color: var(--secondary-label);
+    margin-top: 16px;
+  }
+  .faq-more a {
+    color: var(--system-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

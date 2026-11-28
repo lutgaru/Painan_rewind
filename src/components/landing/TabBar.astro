@@ -3,11 +3,12 @@ const tabs = [
   { href: "#mision", label: "Misión", icon: "orbit" },
   { href: "#viaje", label: "Viaje", icon: "play" },
   { href: "#fotos", label: "Fotos", icon: "photos" },
+  { href: "#faq", label: "FAQ", icon: "faq" },
   { href: "#hitos", label: "Hitos", icon: "flag" },
 ];
 ---
 <nav class="material-tab hairline-t fixed inset-x-0 bottom-0 z-50 md:hidden" aria-label="Navegación principal" style="padding-bottom: env(safe-area-inset-bottom)">
-  <div class="grid grid-cols-4 px-2 pt-1">
+  <div class="grid grid-cols-5 px-2 pt-1">
     {tabs.map((t) => (
       <a href={t.href} data-spy class="tab-item" aria-label={t.label}>
         {t.icon === "orbit" && (
@@ -21,6 +22,9 @@ const tabs = [
         )}
         {t.icon === "cube" && (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M12 12L3.7 7.3M12 12l8.3-4.7M12 12v9.2"/></svg>
+        )}
+        {t.icon === "faq" && (
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1 .8-1 1.5v.2"/><circle cx="12" cy="16.7" r="1" fill="currentColor" stroke="none"/></svg>
         )}
         {t.icon === "flag" && (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4"/><path d="M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg>

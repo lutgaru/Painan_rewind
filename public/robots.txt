@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap del archivo PAINANI-1 (GitHub Pages project site).
+Sitemap: https://lutgaru.github.io/Painan_rewind/sitemap.xml

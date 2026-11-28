@@ -2,12 +2,44 @@
 import "../styles/global.css";
 import TabBar from "../components/landing/TabBar.astro";
 import interFont from "../assets/fonts/inter-latin-var.woff2?url";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_IMAGE_ALT,
+  DEFAULT_IMAGE_PATH,
+  DEFAULT_TITLE,
+  SITE_NAME,
+} from "../lib/seo";
+
 interface Props {
   title?: string;
   description?: string;
+  /** Ruta relativa a `public/` o URL absoluta de la imagen social. */
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  /** Grafo JSON-LD que describe la página. */
+  schema?: Record<string, unknown>;
 }
-const { title = "PAINANI-1 · Mission", description = "El mensajero veloz de México — archivo vivo de la misión PAINANI-1 con globo 3D, telemetría y fotos SAT." } = Astro.props;
+
 const base = import.meta.env.BASE_URL;
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  image = `${base}${DEFAULT_IMAGE_PATH}`,
+  imageAlt = DEFAULT_IMAGE_ALT,
+  type = "website",
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://lutgaru.github.io");
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+const robots = noindex
+  ? "noindex, nofollow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+const schemaJson = schema ? JSON.stringify(schema).replace(/</g, "\\u003c") : undefined;
 ---
 <!doctype html>
 <html lang="es" data-theme="dark">
@@ -23,6 +55,38 @@ const base = import.meta.env.BASE_URL;
     <meta name="description" content={description} />
     <title>{title}</title>
 
+    <!-- Canonical + indexación -->
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
+    <meta name="robots" content={robots} />
+    <meta name="author" content="Adrian Neftali Sanchez · PAINANI-1" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <!-- Recursos externos usados por el video y las miniaturas -->
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+
+    {schemaJson && <script type="application/ld+json" set:html={schemaJson} />}
+    <slot name="head" />
   </head>
   <body>
     <slot />
@@ -36,7 +100,7 @@ const base = import.meta.env.BASE_URL;
         if (n) n.classList.toggle("is-scrolled", y > 24);
         document.body.classList.toggle("nav-collapsed", y > 120);
         // Scrollspy for tab bar + desktop nav
-        const sections = ["mision", "lanzamiento", "viaje", "fotos", "nave", "hitos"];
+        const sections = ["mision", "lanzamiento", "viaje", "fotos", "faq", "hitos"];
         let current = "";
         for (const id of sections) {
           const el = document.getElementById(id);

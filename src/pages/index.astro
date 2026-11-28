@@ -11,10 +11,32 @@ import Hero from "../components/landing/Hero.astro";
 import Mission from "../components/landing/Mission.astro";
 import LaunchVideo from "../components/landing/LaunchVideo.astro";
 import Gallery from "../components/landing/Gallery.astro";
+import Faq from "../components/landing/Faq.astro";
 import MilestonesFooter from "../components/landing/MilestonesFooter.astro";
+import {
+  buildPageSchema,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_IMAGE_ALT,
+  DEFAULT_IMAGE_PATH,
+  DEFAULT_TITLE,
+} from "../lib/seo";
+
+const base = import.meta.env.BASE_URL;
+const title = DEFAULT_TITLE;
+const description = DEFAULT_DESCRIPTION;
+const site = Astro.site ?? new URL("https://lutgaru.github.io");
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(`${base}${DEFAULT_IMAGE_PATH}`, site).href;
+const schema = buildPageSchema({
+  pageUrl,
+  title,
+  description,
+  imageUrl,
+  imageAlt: DEFAULT_IMAGE_ALT,
+});
 ---
 
-<Layout title="PAINANI-1 · Mission">
+<Layout title={title} description={description} schema={schema}>
   <Navbar />
   <main>
     <Hero />
@@ -77,6 +99,7 @@ import MilestonesFooter from "../components/landing/MilestonesFooter.astro";
     </section>
 
     <Gallery />
+    <Faq />
     <MilestonesFooter />
   </main>
 </Layout>
