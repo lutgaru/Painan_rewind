@@ -127,15 +127,18 @@ export function buildPageSchema({
         creator: { "@id": artsId },
       },
       {
-        "@type": "Product",
+        // `Product` se descartó a propósito: Google exige `offers`, `review` o
+        // `aggregateRating` para ese tipo y el satélite no está a la venta.
+        // `Thing` + `additionalType` (satélite artificial en Wikidata) describe
+        // la entidad sin generar un rich result de producto incompleto.
+        "@type": "Thing",
         "@id": satelliteId,
+        additionalType: "https://www.wikidata.org/wiki/Q26540",
         name: mission.name,
         alternateName: ["Painani 1", "PAINANI-I", "Nanosatélite PAINANI-1"],
         description: mission.summary,
         image: imageUrl,
         category: "Nanosatélite 3U CubeSat",
-        brand: { "@id": organizationId },
-        manufacturer: { "@id": artsId },
         additionalProperty: mission.quickFacts.map((fact) => ({
           "@type": "PropertyValue",
           name: fact.label,
@@ -151,6 +154,7 @@ export function buildPageSchema({
         thumbnailUrl: `https://i.ytimg.com/vi/${mission.launchVideo.youtubeId}/maxresdefault.jpg`,
         embedUrl: `https://www.youtube-nocookie.com/embed/${mission.launchVideo.youtubeId}`,
         url: `https://www.youtube.com/watch?v=${mission.launchVideo.youtubeId}`,
+        uploadDate: "2019-10-02T11:32:14-07:00",
         publisher: { "@id": organizationId },
         isPartOf: { "@id": webpageId },
       },
