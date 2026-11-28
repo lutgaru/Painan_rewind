@@ -1,6 +1,8 @@
 import Globe from 'react-globe.gl';
 import React from 'react';
-import tierra from '../assets/8k_earth_daymap.jpg'
+// 4K WebP (~0.43 MB) re-encoded from the 8K JPG source. The globe is rendered
+// at a fraction of that size, so this keeps it crisp without shipping 4.4 MB.
+import tierra from '../assets/earth_daymap_4k.webp'
 import * as THREE from 'three';
 import { useStore } from '@nanostores/react';
 import { timeDataStore } from '../scripts/timeData.ts';
